@@ -50,8 +50,10 @@ previous_tab = "prefix+p"
 next_tab     = "prefix+n"
 # tmux デフォルト系
 new_tab      = "prefix+c"
-# 記号キーは herdr 推奨の名前付き表記 (minus/comma/ampersand/plus/backtick)
-close_tab    = "prefix+ampersand"
+# tmux の bind & (kill-window) に合わせて prefix+ampersand にしていたが、
+# US 配列では shift+7 = & なので switch_workspace (prefix+shift+7) を潰す。
+# herdr 既定の prefix+shift+x に戻し、close_pane (prefix+x) と対にする
+close_tab    = "prefix+shift+x"
 # tmux: bind T command-prompt -I "#W" "rename-window '%%'"
 # (bind T の tig popup は 17c9195 で rename-window に置き換え済み)
 rename_tab   = "prefix+shift+t"
