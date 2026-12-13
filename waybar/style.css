@@ -387,6 +387,11 @@ window#waybar.hidden {
     font-weight: 900;
 }
 
+#custom-vpn.connecting {
+    color: @yellow;
+    font-weight: 900;
+}
+
 #custom-vpn.down {
     color: @red;
     font-weight: 900;
