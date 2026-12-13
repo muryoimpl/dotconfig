@@ -61,7 +61,7 @@ vim.opt.wildmenu = true -- コマンド補完を強化
 vim.opt.wildchar = ('<tab>'):byte() -- コマンド補完を開始するキー
 vim.opt.wildmode = 'list:full' -- リスト表示, 最長マッチ
 vim.opt.history = 1000 -- コマンド・検索パターンの履歴数
-vim.opt.complete = vim.opt.complete + { k = true } -- 補完に辞書ファイルを追加
+vim.opt.complete:append('k') -- 補完に辞書ファイルを追加
 
 --------  インデント ------------------------------
 vim.opt.autoindent = true -- インデントを現在行と同じにする
