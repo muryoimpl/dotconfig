@@ -34,6 +34,19 @@ local select_dir_for_grep = function(prompt_bufnr)
   })
 end
 
+local done_pattern = "%-done[^/]*$"
+
+local toggle_done = function(prompt_bufnr)
+  local picker = require("telescope.actions.state").get_current_picker(prompt_bufnr)
+  local current = picker.file_ignore_patterns or {}
+  local patterns = vim.tbl_filter(function(p) return p ~= done_pattern end, current)
+  if #patterns == #current then
+    table.insert(patterns, done_pattern)
+  end
+  picker.file_ignore_patterns = patterns
+  picker:refresh(picker.finder, { reset_prompt = true, multi = picker._multi })
+end
+
 telescope.setup({
   defaults = {
     initial_mode = "normal",
@@ -137,6 +150,7 @@ telescope.setup({
           ["<C-h>"] = fb_actions.toggle_hidden,
           ["<C-s>"] = fb_actions.toggle_all,
           ["<bs>"] = fb_actions.backspace,
+          ["<A-x>"] = toggle_done,
         },
         ["n"] = {
           ["c"] = fb_actions.create,
@@ -155,6 +169,7 @@ telescope.setup({
           ["h"] = fb_actions.toggle_hidden,
           ["s"] = fb_actions.toggle_all,
           ["-"] = fb_actions.goto_parent_dir,
+          ["x"] = toggle_done,
         },
       },
     },
