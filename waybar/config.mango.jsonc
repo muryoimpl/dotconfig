@@ -23,6 +23,7 @@
         "on-click": "activate",
         "on-click-right": "toggle",
         "overview-label": "OVERVIEW",
+        "tag-filter": [1, 2, 3, 4, 5],
     },
     "mango/window": {
       "format": "{title}",
@@ -173,6 +174,7 @@
         "on-click": "activate",
         "on-click-right": "toggle",
         "overview-label": "OVERVIEW",
+        "tag-filter": [1, 2, 3, 4, 5],
     },
     "mango/window": {
       "format": "{title}",
@@ -290,6 +292,7 @@
         "on-click": "activate",
         "on-click-right": "toggle",
         "overview-label": "OVERVIEW",
+        "tag-filter": [1, 2, 3, 4, 5],
     },
     "mango/window": {
       "format": "{title}",
