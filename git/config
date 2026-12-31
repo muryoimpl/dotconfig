@@ -3,7 +3,7 @@
 [user]
   name = muryoimpl
   email = muryoimpl@gmail.com
-  signingkey = F7FA1D4BD2AFF4D6
+  signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFVxUnp+Ov0OuDT6+tVWkyN2iqFcEQJxUb5fckC2I735
 [core]
   pager = "LESSCHARSET=utf-8 less"
   editor = nvim
@@ -24,10 +24,10 @@
   meta = cyan
 
 [commit]
-  gpgsign = false
+  gpgsign = true
 
 [gpg]
-  program = gpg2
+  format = ssh
 
 [branch]
 	sort = -committerdate
@@ -41,3 +41,5 @@
 	directory = /rvi
 	directory = /buoys
 	directory = /workspaces/kzlt-ruby
+[gpg "ssh"]
+  program = /opt/1Password/op-ssh-sign
