@@ -6,10 +6,9 @@ local fb_actions = require "telescope".extensions.file_browser.actions
 
 -- directory を絞り込む
 -- https://github.com/nvim-telescope/telescope.nvim/issues/2201#issuecomment-2090398559
-local select_dir_for_grep = function(prompt_bufnr)
+local select_dir_for_grep = function(grep, grep_opts)
   local action_state = require("telescope.actions.state")
   local fb = require("telescope").extensions.file_browser
-  local live_grep = builtin.live_grep
   local current_line = action_state.get_current_line()
 
   fb.file_browser({
@@ -22,16 +21,32 @@ local select_dir_for_grep = function(prompt_bufnr)
         local relative = dir:make_relative(vim.fn.getcwd())
         local absolute = dir:absolute()
 
-        live_grep({
+        grep(vim.tbl_extend("force", {
           results_title = relative .. "/",
           cwd = absolute,
           default_text = current_line,
-        })
+        }, grep_opts or {}))
       end)
 
       return true
     end,
   })
+end
+
+local select_dir_for_live_grep = function()
+  select_dir_for_grep(builtin.live_grep)
+end
+
+local select_dir_for_grep_string = function(prompt_bufnr)
+  local picker = require("telescope.actions.state").get_current_picker(prompt_bufnr)
+  -- grep_string の検索語は picker の title にしか残らない
+  local word = picker.prompt_title:match("^Find Word %((.*)%)$")
+  if not word then
+    vim.notify("grep_string の検索語を取得できませんでした", vim.log.levels.WARN)
+    return
+  end
+
+  select_dir_for_grep(builtin.grep_string, { search = word })
 end
 
 local done_pattern = "%-done[^/]*$"
@@ -89,14 +104,24 @@ telescope.setup({
       theme = "ivy", prompt_prefix="🔍 ",
       mappings = {
         i = {
-          ["<C-f>"] = select_dir_for_grep, -- directory絞り込み
+          ["<C-f>"] = select_dir_for_live_grep, -- directory絞り込み
         },
         n = {
-          ["<C-f>"] = select_dir_for_grep, -- directory絞り込み
+          ["<C-f>"] = select_dir_for_live_grep, -- directory絞り込み
         },
       },
     },
-    grep_string               = { theme = "ivy", prompt_prefix="🔍 ",  },
+    grep_string               = {
+      theme = "ivy", prompt_prefix="🔍 ",
+      mappings = {
+        i = {
+          ["<C-f>"] = select_dir_for_grep_string, -- directory絞り込み
+        },
+        n = {
+          ["<C-f>"] = select_dir_for_grep_string, -- directory絞り込み
+        },
+      },
+    },
     treesitter                = { theme = "ivy", prompt_prefix="🔍 ",  },
     help_tags                 = { theme = "ivy", prompt_prefix="🔍 ",  },
     lsp_references            = { theme = "ivy", prompt_prefix="🔍 ",  },
